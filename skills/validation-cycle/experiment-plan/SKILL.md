@@ -38,9 +38,17 @@ Gates: none
 - **DEFAULT_SEEDS = 3** — propose 3 seeds when stochastic variance matters and budget allows; this is neither automatic authorization nor a guarantee of statistical power.
 - **对照按问题选**：机器学习用计划声明中的训练 baseline；数学计算采用计划声明的对照（最小对照、已知值、证书重放或独立实现检查），不硬套训练 baseline。
 
+## 规划决策
+
+在首次草稿的详细计划之前列出影响结论或成本的决策，按适用情况包括 split、baseline/control、指标及阈值、seeds 和预算。使用模板中的 `PlanDecision` 记录，每行包含 `item`、`value`、`source`、`impact`、`status`。区分用户明确指定、可溯源且确实固定的项目事实或约束、以及 agent 提议；项目列出可用备选不代表已经选择其中之一。引用用户原话或项目材料，agent 提议标明为提议，不把默认值当作用户决定。
+
+关键 agent 选择须由用户明确接受该具体选择，或在用户明确给予的有界委托内决定并记录委托来源和边界。用户已指定的内容、真正固定的事实及已明确授予的具体选择无需额外确认。关键选择待决或必需事实缺失时，只交付标明缺口与影响的 **BLOCKED 草稿**，不提供可直接执行的计划或运行清单；可以列出备选及其取舍。
+
+续写时保留决策记录和实质变化，指出旧值、新值及影响；只重新打开发生变化或受变化影响的决策，不重复确认未变的已定事项。决策解决后再完善详细计划；计划完成不构成执行授权。
+
 ## Workflow
 
-**完成条件的两条分支**：下列每阶段的要求逐项满足，或逐项标为缺口并注明受影响 block、所需材料及待决策人。存在关键缺口时，以 **BLOCKED 草稿**完成规划，后续字段只填可确定部分；预算未知就保留未知，不为了满足“完整”而编造数值。只有全部关键项确定、彼此一致且必须实验符合硬上限时，才能标为“可供执行授权”。两者均不表示已授权执行。
+**完成条件的两条分支**：下列每阶段的要求逐项满足，或逐项标为缺口并注明受影响 block、所需材料及待决策人。存在关键缺口或待决关键选择时，以 **BLOCKED 草稿**完成规划，后续字段只填不构成执行清单的已知部分；预算未知就保留未知，不为了满足“完整”而编造数值。只有全部关键项确定、彼此一致且必须实验符合硬上限时，才能标为“可供执行授权”。两者均不表示已授权执行。
 
 ### Phase 0: Load the Proposal Context
 
@@ -149,7 +157,7 @@ Present the full draft in the conversation, or write only the authorized destina
 
 Finish with:
 
-- Must-run blocks and first three **proposed** runs (not launch commands executed)
+- When unblocked, must-run blocks and first three **proposed** runs (not launch commands executed); otherwise omit the actionable run list
 - Highest-risk assumption, unresolved decisions and whether the plan is complete enough for execution authorization
 - Actual output paths, or “仅对话草稿，未落盘”
 - “未启动实验、未配置环境；执行需用户另行授权”

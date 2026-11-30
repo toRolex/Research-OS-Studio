@@ -7,6 +7,14 @@
 **Planning status**: [ready for execution authorization / blocked draft — neither means execution approved]
 **Output scope**: [authorized plan / tracker destinations, or conversation only]
 
+## Planning Decisions
+
+List conclusion- or cost-affecting decisions before the detailed plan. Cite the user's choice, fixed project fact/constraint, or agent proposal and its acceptance or bounded delegation. Available alternatives alone are not a choice. Record material changes and reopen only changed or affected decisions. Pending critical choices or missing required facts block an actionable plan and run list.
+
+| item | value | source | impact | status |
+|------|-------|--------|--------|--------|
+| [e.g. split / control / metric and threshold / seeds / budget, as applicable] | [choice or unknown] | [user / sourced fixed fact / agent proposal; cite acceptance or delegation where applicable] | [conclusion or cost] | [resolved / pending / missing fact] |
+
 ## Claim Map
 
 | Claim | Why It Matters | Anti-claim / Falsifying Observation | Minimum Convincing Evidence | Linked Blocks |
@@ -108,12 +116,13 @@ Planned locations are explicitly proposed, not existing evidence. Repeat a row f
 - [ ] Candidate scope and fixed evaluation surface are disjoint
 - [ ] Training-route candidate runs have valid same-surface baseline evidence; math/non-training routes name their applicable comparison or certificate check without requiring a training baseline
 - [ ] Tracker totals, hard limits, negative interpretations and blockers agree
+- [ ] Critical planning decisions and required facts are resolved, with sources and material changes recorded
 
 ---
 
 # Experiment Tracker
 
-Place in the second authorized file; if conversation-only, keep as a separate section. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
+Only when critical decisions and required facts are resolved, place this tracker in the second authorized file; if conversation-only, keep as a separate section. Otherwise omit actionable run rows and identify the blockers. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
 
 | Run ID | Milestone | Purpose / Criterion | System / Variant | Split / Seed | Metrics | Priority | Status | Planned Raw Evidence / Notes |
 |--------|-----------|---------------------|------------------|--------------|---------|----------|--------|------------------------------|
@@ -123,7 +132,7 @@ Place in the second authorized file; if conversation-only, keep as a separate se
 
 - Must-run blocks:
 - Highest-risk assumption:
-- First three proposed runs:
+- First three proposed runs (only when unblocked):
 - Plan / tracker paths, or conversation-only:
 - Outstanding authorization / blockers:
 - Experiments not started; environment unchanged. Stop here.
