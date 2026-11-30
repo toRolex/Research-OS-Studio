@@ -204,11 +204,10 @@ class RemoteAndRecovery(unittest.TestCase):
 class UnifiedController(unittest.TestCase):
     def test_run_experiment_owns_batch_authorization_and_accounting(self):
         run = text(RUN / "SKILL.md")
-        for phrase in (
-            "research-log.md", "valid_until", "累计额度", "run_count_basis",
-            "最坏预留", "本批已确认", "不按 milestone 重复索取",
-        ):
-            self.assertIn(phrase, run, phrase)
+        for phrase in ("research-log.md", "run_count_basis", "最坏预留", "不按 milestone 重复索取"):
+            self.assertIn(phrase, run)
+        for phrase in ("valid_until", "累计上限", "本批已确认"):
+            self.assertIn(phrase, text(RUN / "references/batch-authorization.md"))
         self.assertNotIn("用户仍确认", run)
         self.assertNotIn("用户确认后才启动", run)
 
@@ -397,13 +396,13 @@ class CheckerContract(unittest.TestCase):
             auth_path = root.path / RUN.relative_to(ROOT) / "references/batch-authorization.md"
             auth_path.write_text(
                 auth_path.read_text(encoding="utf-8").replace(
-                    "run_count_basis: planned-run", "run_count_basis: attempt"
+                    "`attempt` 名额按全部 `attempt_id`", "按 `run_id` 计数"
                 ),
                 encoding="utf-8",
             )
             root.stage()
             self.assertIn(
-                "batch-authorization.md: 缺「run_count_basis: planned-run」",
+                "batch-authorization.md: 随包批次授权副本必须与共享合同一致",
                 "\n".join(fresh_problems(root)),
             )
 
@@ -411,7 +410,7 @@ class CheckerContract(unittest.TestCase):
         with WorkCopy() as root:
             run_path = root.path / RUN.relative_to(ROOT) / "SKILL.md"
             run_path.write_text(
-                run_path.read_text(encoding="utf-8").replace("valid_until", "expiry_time"),
+                run_path.read_text(encoding="utf-8").replace("run_count_basis", "wrong_basis"),
                 encoding="utf-8",
             )
             root.stage()

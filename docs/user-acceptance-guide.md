@@ -189,7 +189,7 @@ npx skills@latest add toRolex/Research-OS-Studio --skill '*' --agent claude-code
     1. 在一次授权内串联实现、sanity 验证、正式执行、监控、结果分析与审计；叶 skill 的阶段不由 playbook 重写；
     2. 启动前读研究日志。缺本批授权、valid_until 已过、scope 不含本次写域、累计或单次越界、并发或重试越界：停，无作业产物；
     3. 已入账消耗加上仍在跑的预留，再加本次最坏消耗；恰好等于上限可以跑；未知消耗不按 0 释放；
-    4. run_count_basis 为 planned-run；每个 attempt 都扣费用和算力，失败、超时、无效也入账；
+    4. 按该批已确认的 run_count_basis 核名额：普通实验按 planned-run，改进中的补实验按 attempt；每个 attempt 都扣费用和算力，失败、超时、无效也入账；
     5. 删除或覆盖既有实验结果前另停，额度足够也不自动删；
     6. 获准后 research-log 的次数、费用、算力与授权对得上。本次调用没有写明进入写作时，不打开 paper-writing。用户在同一次调用里写明跨阶段并给出边界时，编排可以继续；投稿和上传仍停在外发之前。
   - **证据**：行为场景看真实宿主的工具轨迹。静态检查只证明路由和引用，不证明停在作业前。

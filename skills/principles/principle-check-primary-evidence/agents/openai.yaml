@@ -1,0 +1,4 @@
+interface:
+  display_name: "验收看原始证据"
+policy:
+  allow_implicit_invocation: false

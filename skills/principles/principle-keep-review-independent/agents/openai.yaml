@@ -1,0 +1,4 @@
+interface:
+  display_name: "保持审查独立"
+policy:
+  allow_implicit_invocation: false

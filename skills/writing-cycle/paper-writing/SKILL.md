@@ -37,7 +37,7 @@ Gates: none
 ## 3. 就绪
 
 - `draft`：候选正文与审查报告即可。编译未运行不阻塞，须如实标注。
-- `submission-candidate`：适用审查均已执行且未阻塞，并有真实编译与 PDF。任一缺失、失败、阻塞或契约 contested，不算就绪。仍不等于投稿或接受。
+- `submission-candidate`：适用审查均已执行且未阻塞，有真实编译与 PDF，且满足所有适用[专业标准](references/standards.md)的就绪条件。任一缺失、失败、阻塞或契约 contested，不算就绪。仍不等于投稿或接受。
 
 ## 4. 报告与停止
 

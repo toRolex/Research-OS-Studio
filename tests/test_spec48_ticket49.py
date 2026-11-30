@@ -131,26 +131,18 @@ class ContractText(unittest.TestCase):
                 for line in router.splitlines()
                 if line.startswith("| paper-writing |")
             ]
-            self.assertEqual(len(rows), 3)
-            self.assertEqual({row[1] for row in rows}, {"general", "ml", "systems"})
-            for row in rows:
-                self.assertEqual(row[5], f"[paper-writing-{row[1]}](playbooks/paper-writing-{row[1]}.md)")
-                playbook = ENTRY.parent / f"playbooks/paper-writing-{row[1]}.md"
-                body = playbook.read_text(encoding="utf-8")
-                self.assertIn("`skills/writing-cycle/paper-writing/SKILL.md`", body)
-                for target in re.findall(r"`(skills/[^`]+)`", body):
-                    self.assertTrue((ROOT / target).is_file(), target)
-                for retired in ("ml-paper-writing", "systems-paper-writing"):
-                    self.assertNotIn(f"writing-cycle/{retired}/", body)
-                    self.assertNotIn(f"| {retired} |", router)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0][1], "—")
+            self.assertEqual(rows[0][5], "[paper-writing](playbooks/paper-writing.md)")
+            body = (ENTRY.parent / "playbooks/paper-writing.md").read_text(encoding="utf-8")
+            self.assertIn("`skills/writing-cycle/paper-writing/SKILL.md`", body)
+            for target in re.findall(r"`(skills/[^`]+)`", body):
+                self.assertTrue((ROOT / target).is_file(), target)
+            for retired in ("ml-paper-writing", "systems-paper-writing"):
+                self.assertNotIn(f"writing-cycle/{retired}/", body)
+                self.assertNotIn(f"| {retired} |", router)
 
         check_writing_routes(text)
-        # Losing a professional branch or restoring an old controller must fail,
-        # even when the prose still says writing has a unified entry.
-        for variant in ("ml", "systems"):
-            with self.subTest(missing_or_legacy_branch=variant):
-                with self.assertRaises(AssertionError):
-                    check_writing_routes(text.replace(f"| paper-writing | {variant} |", f"| {variant}-paper-writing | {variant} |"))
 
         readonly = text.split("## 只读优先", 1)[1].split("\n## ", 1)[0]
         for constraint in ("route-only", "不创建任务", "不联网", "不写文件", "不派子代理"):
@@ -240,7 +232,9 @@ class MigrationBoundary(unittest.TestCase):
         entry = "skills/general/research-os/SKILL.md"
         setup = "skills/general/setup-research-os/SKILL.md"
         leaves = {f"skills/{name}/SKILL.md" for name in discovered()}
-        self.assertEqual(migrated | legacy, leaves - {setup}, "每个叶必须登记为已迁移或未迁移")
+        principles = {f"skills/principles/{name}/SKILL.md" for name in module.PRINCIPLES}
+        self.assertTrue(principles <= leaves)
+        self.assertEqual(migrated | legacy, leaves - {setup} - principles, "每个执行叶必须登记为已迁移或未迁移")
         self.assertIn(entry, migrated)
         self.assertNotIn(setup, migrated | legacy)
         self.assertEqual(migrated & legacy, set())

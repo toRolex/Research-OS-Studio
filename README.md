@@ -187,7 +187,7 @@ research-os Discovery 配方
 ## Skill 能力清单
 
 本仓库提供可独立使用的技能，按触发机制分为两类：
-- **除 setup 外全部显式调用**：用户直接点名，或父流程按路径级联读取全文。模型不因描述自动触发。
+- **除 setup 外全部显式调用**：用户直接点名，或父流程按路径级联读取全文。模型不因描述自动触发。`/research-os` 按意图选 Playbook；证据、独立审查和结论判定按需读取 Principles。选择性安装可按下表另选原则 slug；不影响普通 Skill 独立调用。
 - **`setup-research-os`**：唯一允许模型主动建议的例外。它是可选初始化；被建议本身不是写入授权，写入前仍确认草稿及其中的角色映射。
 
 | 分类 | 技能名称 | 调用方式 | 说明 |
@@ -196,6 +196,9 @@ research-os Discovery 配方
 | | [research-os](skills/general/research-os/SKILL.md) | 显式 | 统一编排入口：一次调用是一份研究委托（目标/权限/额度/完成条件见 `references/mandate.md`）；只读走 route-only；仅在宿主具备真实子代理能力时委托。数学研究已迁入 proof 路线，旧长期证明控制器已删除；分支所需独立安装的 slug 与依赖见 [proof 配方](skills/general/research-os/playbooks/proof.md)，独立只读审查边界见[迁移说明](skills/general/research-os/references/migration-boundary.md) |
 | | [swarm](skills/general/swarm/SKILL.md) | 显式 | 并行覆盖：分片、竞赛或混合探索，派发宿主真实子代理并汇总；独立 brief、输出隔离、缺证据有界重派，缺口不算通过（改编自 pstack swarm，MIT，见其 LICENSE） |
 | | [interrogate](skills/general/interrogate/SKILL.md) | 显式 | 对抗审查：独立 reviewer 逐模型挑战研究材料或变更，findings 去重、分歧保留，主审四桶有据判断；始终只读，修复由委托按授权另行组织 |
+| **Principles** | [principle-check-primary-evidence](skills/principles/principle-check-primary-evidence/SKILL.md) | 按需读取 | 成果与交接按原件验收 |
+|  | [principle-keep-review-independent](skills/principles/principle-keep-review-independent/SKILL.md) | 按需读取 | 独立审查保留上下文隔离 |
+|  | [principle-match-claims-to-evidence](skills/principles/principle-match-claims-to-evidence/SKILL.md) | 按需读取 | 结论限定在证据覆盖内 |
 | **Organization** | [arena](skills/organization/arena/SKILL.md) | 显式 | 候选比较与整合：同一任务并行独立候选，预先 rubric、交叉评判、主编排者逐项选基座并手工整合，数学整合后重查假设/记号/依赖闭合；胜出不等于原命题成立；已迁移到研究委托合同，缺子代理时标 blocked |
 | **Idea Cycle** | [research-os Discovery 配方](skills/general/research-os/playbooks/discovery.md) | 通过 `/research-os` 路由 | 用户可直接给研究方向并要求完整 Proposal；按缺口选择、重排或回访五项 Required 能力，保留 fresh 独立评审 |
 | | [research-lit](skills/idea-cycle/research-lit/SKILL.md) | 显式 | 文献检索与综合，标注出处与核实状态；已迁移到研究委托合同，不再有叶级审批门 |
