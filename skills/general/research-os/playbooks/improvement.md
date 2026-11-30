@@ -31,9 +31,9 @@ Role: prover
 ## 步骤
 
 1. 读[研究委托合同](../references/mandate.md)与 `skills/writing-cycle/research-improvement/SKILL.md`；用该能力设定轮数、冻结基线并组织独立审查、修复和复审。不另设评审或修复循环。
-2. 若需补实验，按[批次授权](../references/batch-authorization.md)检查是否有补实验委托。真实启动及记账由执行能力按已确认批次处理；未获许可只阻塞对应 finding。
+2. 若需补实验，走叶 Skill 第 5 节。真实启动和记账由执行能力按[批次授权](../references/batch-authorization.md)处理。
 3. 编排者核验实际产物、改动、原始审查回应及剩余 findings；按该能力的报告口径交付。
 
 ## 完成
 
-报告能对上实际读取和修改：轮次、分数轨迹、已修与未解决 findings、停止原因。达到轮数、预算、名额或正面结论后停止。不自动开始下一轮，也不自动进入投稿或新的顶层 Workflow。
+按叶 Skill 第 5、6 节判断分支阻塞和整轮停止。报告能对上实际读取和修改：轮次、分数轨迹、已修与未解决 findings、停止原因。不自动进入投稿或新的顶层 Workflow。

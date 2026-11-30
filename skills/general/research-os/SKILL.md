@@ -30,6 +30,8 @@ Gates: none
 
 用户点名 arena 或要比较多候选方案时，打开 `arena` Skill（安装 slug 为 `arena`）：它按委托合同迁移，继承本次委托的权限与额度，缺子代理工具时需要的阶段标 blocked。它不依赖其他组织能力，也不进路由表。
 
+仅上传已获准的补丁到非生产目标、不启动实验时，点名 `skills/validation-cycle/run-experiment/SKILL.md`，只走其「先分离仅上传请求」，不把上传路由成完整实验。混合请求仍按目标选 Playbook，真实启动和独立上传各核自己的授权。
+
 无已交付路线时打开 [custom](playbooks/custom.md)：先写出有界流程，再按委托直接开始其中不需要额外授权的步骤，只有真歧义才问。不要把未交付路线的文件写成已经存在。
 
 形式化不是必经路线：需要对关键代码性质、形式模型或定理编码建立或维护检查时，直接点名 `create-formal-verification-skill` 或 `maintain-formal-verification-skill`。它们只在该问题确实需要范围内每种情况时使用，普通测试够用就不升级。

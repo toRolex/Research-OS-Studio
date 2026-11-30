@@ -104,9 +104,11 @@ class Ticket45Routes(unittest.TestCase):
         self.assertNotIn("user_confirmation", pickup)
         for field in (
             "原始用户指令",
-            "authorization_status",
-            "actual_consumption",
             "skills/general/setup-research-os/templates/compute-policy.md",
             "skills/general/setup-research-os/templates/research-log.md",
         ):
             self.assertIn(field, pickup)
+        self.assertIn("[批次授权](../references/batch-authorization.md)", pickup)
+        batch_contract = (SKILL / "references/batch-authorization.md").read_text(encoding="utf-8")
+        for field in ("authorization_status", "actual_consumption"):
+            self.assertIn(field, batch_contract)

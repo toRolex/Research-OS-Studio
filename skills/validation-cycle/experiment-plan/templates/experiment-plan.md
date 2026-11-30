@@ -7,6 +7,14 @@
 **Planning status**: [ready for execution authorization / blocked draft — neither means execution approved]
 **Output scope**: [authorized plan / tracker destinations, or conversation only]
 
+## Planning Decisions
+
+Record conclusion- or cost-affecting decisions using the leaf skill's **Planning Decisions** guidance.
+
+| item | value | source | impact | status |
+|------|-------|--------|--------|--------|
+| [e.g. split / control / metric and threshold / seeds / budget, as applicable] | [choice or unknown] | [user / sourced fixed fact / agent proposal; cite acceptance or delegation where applicable] | [conclusion or cost] | [resolved / pending / missing fact] |
+
 ## Claim Map
 
 | Claim | Why It Matters | Anti-claim / Falsifying Observation | Minimum Convincing Evidence | Linked Blocks |
@@ -56,11 +64,11 @@ Repeat for every kept block, including supplementary blocks.
 
 Planned locations are explicitly proposed, not existing evidence. Repeat a row for every applicable criterion, including training-baseline validity only on the training route and budget compliance. For math/non-training work, cite the comparison, certificate, known value or independent-check evidence instead; a training baseline is not required. A raw file's existence is not a criterion verdict.
 
-| Criterion | Claim / Block | Run IDs and Comparison | Required Primary Evidence / Location / Field | Decision Rule | Existing Evidence or Not Collected / Gap |
+| Criterion | Claim / Block | Comparison / Run IDs when ready | Required Primary Evidence / Location / Field | Decision Rule | Existing Evidence or Not Collected / Gap |
 |-----------|---------------|------------------------|--------------------------------------------|---------------|------------------------------------------------|
 | K1 | C1 / B1 | ... | proposed ... | ... | not collected |
 
-## Run Order and Milestones
+## Run Order and Milestones (ready only)
 
 | Milestone | Goal | Runs | Decision Gate | Cost / Turnaround | Risk / Mitigation |
 |-----------|------|------|---------------|-------------------|-------------------|
@@ -97,7 +105,7 @@ Planned locations are explicitly proposed, not existing evidence. Repeat a row f
 - [Mitigation]:
 - [Unresolved decision, affected block and who must decide]:
 
-## Final Checklist
+## Final Checklist (ready only)
 
 - [ ] Main paper tables / core report comparisons are covered
 - [ ] Novelty is isolated by a discriminating control
@@ -108,12 +116,13 @@ Planned locations are explicitly proposed, not existing evidence. Repeat a row f
 - [ ] Candidate scope and fixed evaluation surface are disjoint
 - [ ] Training-route candidate runs have valid same-surface baseline evidence; math/non-training routes name their applicable comparison or certificate check without requiring a training baseline
 - [ ] Tracker totals, hard limits, negative interpretations and blockers agree
+- [ ] Critical planning decisions and required facts are resolved, with sources and material changes recorded
 
 ---
 
 # Experiment Tracker
 
-Place in the second authorized file; if conversation-only, keep as a separate section. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
+For a ready plan, place this tracker in the second authorized file; if conversation-only, keep as a separate section. For a BLOCKED draft, follow the leaf skill's completion conditions. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
 
 | Run ID | Milestone | Purpose / Criterion | System / Variant | Split / Seed | Metrics | Priority | Status | Planned Raw Evidence / Notes |
 |--------|-----------|---------------------|------------------|--------------|---------|----------|--------|------------------------------|
@@ -123,7 +132,7 @@ Place in the second authorized file; if conversation-only, keep as a separate se
 
 - Must-run blocks:
 - Highest-risk assumption:
-- First three proposed runs:
+- First three proposed runs (only when unblocked):
 - Plan / tracker paths, or conversation-only:
 - Outstanding authorization / blockers:
 - Experiments not started; environment unchanged. Stop here.

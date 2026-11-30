@@ -4,7 +4,7 @@
 
 ## 适用
 
-用户已有计划或 tracker，要求在当前委托内落实并执行。仅需计划时路由到 `experiment-plan`；已知问题、计划与本批授权均齐备后，执行分支进入 `run-experiment`。规模大不自动改去 `research-improvement`。
+用户已有计划或 tracker，要求在当前委托内落实并执行。仅需计划时路由到 `experiment-plan`；否则由 `run-experiment` 核验本次请求。有效批次是启动前提，不是核验、处理独立上传或办理原批次续期的前提。规模大不自动改去 `research-improvement`。
 
 ## 配方
 
