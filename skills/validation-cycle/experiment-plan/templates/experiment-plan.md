@@ -9,7 +9,7 @@
 
 ## Planning Decisions
 
-List conclusion- or cost-affecting decisions before the detailed plan. Cite the user's choice, fixed project fact/constraint, or agent proposal and its acceptance or bounded delegation. Available alternatives alone are not a choice. Record material changes and reopen only changed or affected decisions. Pending critical choices or missing required facts block an actionable plan and run list.
+Record conclusion- or cost-affecting decisions using the leaf skill's **Planning Decisions** guidance.
 
 | item | value | source | impact | status |
 |------|-------|--------|--------|--------|
@@ -64,11 +64,11 @@ Repeat for every kept block, including supplementary blocks.
 
 Planned locations are explicitly proposed, not existing evidence. Repeat a row for every applicable criterion, including training-baseline validity only on the training route and budget compliance. For math/non-training work, cite the comparison, certificate, known value or independent-check evidence instead; a training baseline is not required. A raw file's existence is not a criterion verdict.
 
-| Criterion | Claim / Block | Run IDs and Comparison | Required Primary Evidence / Location / Field | Decision Rule | Existing Evidence or Not Collected / Gap |
+| Criterion | Claim / Block | Comparison / Run IDs when ready | Required Primary Evidence / Location / Field | Decision Rule | Existing Evidence or Not Collected / Gap |
 |-----------|---------------|------------------------|--------------------------------------------|---------------|------------------------------------------------|
 | K1 | C1 / B1 | ... | proposed ... | ... | not collected |
 
-## Run Order and Milestones
+## Run Order and Milestones (ready only)
 
 | Milestone | Goal | Runs | Decision Gate | Cost / Turnaround | Risk / Mitigation |
 |-----------|------|------|---------------|-------------------|-------------------|
@@ -105,7 +105,7 @@ Planned locations are explicitly proposed, not existing evidence. Repeat a row f
 - [Mitigation]:
 - [Unresolved decision, affected block and who must decide]:
 
-## Final Checklist
+## Final Checklist (ready only)
 
 - [ ] Main paper tables / core report comparisons are covered
 - [ ] Novelty is isolated by a discriminating control
@@ -122,7 +122,7 @@ Planned locations are explicitly proposed, not existing evidence. Repeat a row f
 
 # Experiment Tracker
 
-Only when critical decisions and required facts are resolved, place this tracker in the second authorized file; if conversation-only, keep as a separate section. Otherwise omit actionable run rows and identify the blockers. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
+For a ready plan, place this tracker in the second authorized file; if conversation-only, keep as a separate section. For a BLOCKED draft, follow the leaf skill's completion conditions. Expand seeds into individual run IDs or an explicit counted range, so totals are auditable. All rows below are planned, never completed evidence.
 
 | Run ID | Milestone | Purpose / Criterion | System / Variant | Split / Seed | Metrics | Priority | Status | Planned Raw Evidence / Notes |
 |--------|-----------|---------------------|------------------|--------------|---------|----------|--------|------------------------------|
