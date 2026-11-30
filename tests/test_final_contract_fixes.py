@@ -66,10 +66,24 @@ class FinalContracts(unittest.TestCase):
 
     def test_improvement_batch_contract(self):
         text = (ROOT / "skills/general/research-os/playbooks/improvement.md").read_text()
-        for token in ("batch-authorization.md", "run_count_basis=attempt", "valid_until", "scope", "累计", "预留", "per_attempt", "concurrency_limit", "retry_limit"):
-            self.assertIn(token, text)
-        reference = (ROOT / "skills/general/research-os/references/batch-authorization.md").read_text()
-        self.assertIn("attempt 名额", reference)
+        self.assertIn("batch-authorization.md", text)
+        self.assertNotIn("per_attempt", text)
+        shared = ROOT / "skills/general/research-os/references/batch-authorization.md"
+        package = ROOT / "skills/validation-cycle/run-experiment/references/batch-authorization.md"
+        self.assertEqual(shared.read_bytes(), package.read_bytes())
+        reference = shared.read_text(encoding="utf-8")
+        for token in ("`planned-run` 按不同 `run_id`", "`attempt` 名额按全部 `attempt_id`",
+                      "valid_until", "scope", "累计", "预留", "per_attempt", "concurrency_limit", "retry_limit"):
+            self.assertIn(token, reference)
+
+    def test_principle_index_refs_resolve(self):
+        entry = (ROOT / "skills/general/research-os/SKILL.md").read_text(encoding="utf-8")
+        check = NS["principle_index_problems"]
+        tracked = NS["tracked"]
+        self.assertEqual(check(entry, tracked), [])
+        self.assertTrue(check(entry.replace("`principle-check-primary-evidence`", "`principle-missing`"), tracked))
+        leaf = "skills/principles/principle-check-primary-evidence/SKILL.md"
+        self.assertTrue(check(entry, tracked - {leaf}))
 
     def test_real_roles_cover_all_eight(self):
         import re

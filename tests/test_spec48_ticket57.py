@@ -132,12 +132,11 @@ class UnifiedWritingOrganization(unittest.TestCase):
 
     def test_research_os_playbooks_route_into_unified_writing_without_old_gates(self):
         playbooks = ROOT / "skills/general/research-os/playbooks"
-        for name in ("paper-writing-general", "paper-writing-ml", "paper-writing-systems"):
-            text = (playbooks / f"{name}.md").read_text(encoding="utf-8")
-            self.assertIn("skills/writing-cycle/paper-writing/SKILL.md", text, name)
-            self.assertIn("skills/writing-cycle/paper-writing/references/composition-map.md", text, name)
-            self.assertNotIn("停在该文件的授权门", text, name)
-            self.assertNotIn("paper-compile-repair` 与 `apply-citation-fixes` 由用户另行点名", text, name)
+        text = (playbooks / "paper-writing.md").read_text(encoding="utf-8")
+        self.assertIn("skills/writing-cycle/paper-writing/SKILL.md", text)
+        self.assertIn("skills/writing-cycle/paper-writing/references/composition-map.md", text)
+        self.assertNotIn("停在该文件的授权门", text)
+        self.assertNotIn("paper-compile-repair` 与 `apply-citation-fixes` 由用户另行点名", text)
         for name, stale in (
             ("rebuttal", "停在 strategy-confirm"),
             ("resubmit", "停在 adaptation-scope"),

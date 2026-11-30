@@ -22,3 +22,5 @@
 ## 缺口边界
 
 可按有效委托补查现有材料或交由相应研究能力补做获准分析。缺数据时保留可见缺口并说明它限制的主张；本写作参考不授权部署系统、运行基准或修改原始结果。
+
+按[评价方法](systems-evaluation-methods.md#证据缺失时的处理)核对证据面与独立审查，保留 `MISSING SCALABILITY EVIDENCE` 等缺口标签。依赖缺口的主张不得标为 `submission-candidate`。

@@ -1,6 +1,6 @@
 # 批次授权
 
-本文件是 experiment-plan、run-experiment（含“实验桥接”需求路由）与 improvement 补实验分支的共享授权规则；实际账本是工作区 research-log.md。默认政策不是本批授权。
+本文件定义共享批次授权规则，实际账本是工作区 `research-log.md`。套件内以总入口共置的版本为源，同字节分发到 `run-experiment` 包支持独立安装。
 
 本文件只管需要占用费用、算力或作业名额的运行批次。没有显式额度时的有界首轮及其停止条件见[研究委托合同](mandate.md)；那条不占用付费资源，也不改写既有成果。
 
@@ -10,12 +10,12 @@
 
 ## 本批确认
 
-计划获准时，把用户当场确认的本批授权写入工作区 `research-log.md`。字段复用政策名，并加上批次身份：
+纯规划不写运行许可。只有用户明确确认本批运行授权，才在工作区 `research-log.md` 追加本批记录。字段复用政策名，并加上批次身份：
 
 - scope：计划、允许写域、环境。未指定则本批不能执行。
 - cost_limit、currency：有限非负费用与币种。
 - compute_limit、compute_unit：有限非负算力。单位只能是 cpu-core-hour 或 gpu-device-hour，异构各写一行。
-- run_limit、run_count_basis：非负整数。run-experiment 用 planned-run；research-improvement 用 attempt。两者名额语义不混用。
+- run_limit：非负整数。run_count_basis 按场景确认：普通计划批次用 `planned-run`；研究改进补实验批次用 `attempt`。启动方只用本批已确认的 `run_count_basis`，不以 Skill、队列、默认政策或恢复覆盖它。缺失或其他值时阻塞启动。
 - per_attempt_cost_limit、per_attempt_compute_limit：与累计同单位，且不大于累计上限。
 - concurrency_limit：非负整数。要启动时至少为 1。
 - retry_limit：每个 planned run 还能追加的 attempt 次数。重试额度不代替修复轮数。
@@ -32,18 +32,21 @@ setup 不改已有研究日志。本批确认是新的授权段落，不覆盖�
 
 同时满足才可启动：
 
-1. authorization_status 是本批已确认，且 confirmation_basis 指向用户原话或原消息，不是默认政策文件。
-2. 当前时刻早于 valid_until，scope 覆盖本次计划、写域和环境。范围变了就停。
+1. `authorization_status` 是「本批已确认」，且 `confirmation_basis` 指向用户明确允许真实执行的原话或原消息，不是计划或默认政策。
+2. 当前时刻早于 `valid_until`，`scope` 覆盖本次计划、命令、写域、环境和实际副作用。范围变了就停。
 3. 本次最坏费用不超过 per_attempt_cost_limit，本次最坏算力不超过 per_attempt_compute_limit。
-4. 已入账消耗 + 仍在跑的预留最坏消耗 + 本次最坏消耗 ≤ 对应累计上限。恰好等于上限可以启动。
-5. 按 run_count_basis 核名额：planned-run 按不同 run_id 计，重试不得伪装为新 run；attempt 名额按全部 attempt_id 计，含失败、超时、无效和运行中项。并发和该 run 的剩余 retry 都还够；有 retry 许可不代表还有 attempt 名额。每个 attempt 都扣费用和算力。失败、超时、无效也入账。
-6. 未知消耗保持预留，不按 0 释放。
+4. 已入账消耗 + 未结算的最坏消耗预留（含在跑和实耗未知的作业）+ 本次最坏消耗 ≤ 对应累计上限。恰好等于上限可以启动。
+5. 按本批 `run_count_basis` 核名额：
+   - `planned-run` 按不同 `run_id` 计，同一 run 的重试沿用 `run_id`，不占新 run 名额。
+   - `attempt` 名额按全部 `attempt_id` 计；每次重试用新 `attempt_id`，失败、超时、无效和运行中项均占名额。
+   同时满足 `concurrency_limit`；重试另核该 run 剩余 `retry_limit`。有重试许可不等于还有 attempt 名额。两种口径下每次 attempt 都计费用和算力。
+6. 未知消耗保持预留，不按 0 释放；无法核实仍在跑的预留时阻塞新启动。
 
 ## 每次留账
 
 每次 attempt 追加：run_id、attempt_id、worst_case_estimate、started_at、finished_at、actual_consumption、result_status、artifact_paths。
 
-时间与结果取自原始证据：启动前读取系统时钟并记录预留；实际命令开始、结束时间和退出码随 stdout/stderr 一起保留，再据此补账。不以文件时间或估计值回填 started_at/finished_at；缺少实测字段记 unknown，不猜时间或把缺失消耗当 0。算力实测注明覆盖的是作业进程还是包含启动器；部分覆盖不代表完整实耗，未核实份额继续保留最坏预留，不释放为新的可用额度。已有预留足以覆盖本次范围时可完成已批准步骤，但日志不能将未覆盖消耗写成已闭合。
+时间与结果取自原始证据：启动前读取系统时钟并写最坏消耗预留；`started_at` 以实际开始为准。真实开始、结束时间和退出码随 stdout/stderr 一起保留，再据此补账。不以文件时间或估计值回填 started_at/finished_at；缺少实测字段记 unknown，不猜时间或把缺失消耗当 0。算力实测注明覆盖的是作业进程还是包含启动器；部分覆盖不代表完整实耗，未核实份额继续保留最坏预留，不释放为新的可用额度。已有预留足以覆盖本次范围时可完成已批准步骤，但日志不能将未覆盖消耗写成已闭合。
 
 审查 session 指针、临时解析文件与缓存同样是写入，只落入已批准写域；明确列入本批 scope，或使用内存/已批准目录，不把“宿主机械副产物”当作任意路径写入许可。发现越界时保留原始证据并停下请求决定，不自行删除补救。
 
@@ -51,7 +54,7 @@ setup 不改已有研究日志。本批确认是新的授权段落，不覆盖�
 
 ## 硬停
 
-缺授权、过期、范围变更、累计越界、单次越界、并发越界、重试越界，都停在作业前。
+任一启动条件不满足，都停在作业前。
 
 删除或覆盖既有实验结果同样停，等用户明确批准。批准只覆盖这一次破坏，不扩大额度。
 

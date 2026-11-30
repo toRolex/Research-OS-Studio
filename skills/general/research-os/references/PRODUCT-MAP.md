@@ -22,7 +22,7 @@
 
 数学／理论证明路线（#55）由 `/research-os` 的 proof 配方作为唯一总控，按当前证据在推导、构造、计算、并行候选、独立审查、finding 修复与按需形式化之间交替；这些是职责独立的 Skill slug，不是固定阶段。长期证明的旧总控已移除；原有数学审计、Lean、记号、压力测试与交接资源归入 `proof-review` 的按需参考及其随包许可，未复制第二套轮次控制器。
 
-`research-os`（U，已实现，#38）：唯一编排入口。只读请求走 route-only，零副作用。已交付 playbook：route-only、literature、discovery、experiment-plan、experiment-bridge（用户需求路由名，执行唯一进入 `run-experiment`）、paper-writing 的 general / ml / systems、proof、rebuttal、resubmit、paper-talk、improvement、pickup。Discovery 按研究委托合同迁移（#60），其完整方向到 Proposal 是可选目标；普通能力/阶段转换不逐次停下请批，资源额度、外发、破坏性操作、越权及能力定义的硬门仍须遵守。委托目标、授权范围、额度与完成条件见 [mandate.md](mandate.md)；`experiment-bridge` 是配方名而非可安装 Skill 或独立 slash 入口，唯一执行控制为 `run-experiment`。已保存的证明轮次走 proof，已有研究整体的有界改进走 improvement，新会话恢复已保存交接走 pickup（#45）。pickup 重读批准、授权和作业记录，不延长授权。`setup-research-os`（U，已实现，#3）：用户确实想初始化或补齐人类可读工作区；探索、逐问、完整草稿确认后补缺。**不是咨询或其他入口的前置门槛**。
+`research-os`（U，已实现，#38）：唯一编排入口。只读请求走 route-only，零副作用。已交付 playbook：route-only、literature、discovery、experiment-plan、experiment-bridge（用户需求路由名，执行唯一进入 `run-experiment`）、paper-writing（General、ML/AI、Systems 共用，按需读专业参考）、proof、rebuttal、resubmit、paper-talk、improvement、pickup。Discovery 按研究委托合同迁移（#60），其完整方向到 Proposal 是可选目标；普通能力/阶段转换不逐次停下请批，资源额度、外发、破坏性操作、越权及能力定义的硬门仍须遵守。委托目标、授权范围、额度与完成条件见 [mandate.md](mandate.md)；`experiment-bridge` 是配方名而非可安装 Skill 或独立 slash 入口，唯一执行控制为 `run-experiment`。已保存的证明轮次走 proof，已有研究整体的有界改进走 improvement，新会话恢复已保存交接走 pickup（#45）。pickup 重读批准、授权和作业记录，不延长授权。`setup-research-os`（U，已实现，#3）：用户确实想初始化或补齐人类可读工作区；探索、逐问、完整草稿确认后补缺。**不是咨询或其他入口的前置门槛**。
 
 ## 按现有材料选切入点
 

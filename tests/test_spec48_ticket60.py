@@ -38,31 +38,23 @@ RELATIVE_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)")
 class UnifiedWritingPackage(unittest.TestCase):
     def test_professional_routes_keep_user_intent_and_point_into_one_package(self):
         router = ROUTER.read_text(encoding="utf-8")
-        self.assertIn("| paper-writing | ml | 机器学习", router)
-        self.assertIn("| paper-writing | systems | 系统论文", router)
+        rows = [line for line in router.splitlines() if line.startswith("| paper-writing |")]
+        self.assertEqual(len(rows), 1)
+        for label in ("写论文", "机器学习论文", "系统论文", "playbooks/paper-writing.md"):
+            self.assertIn(label, rows[0])
+        text = (PLAYBOOKS / "paper-writing.md").read_text(encoding="utf-8")
+        self.assertIn("skills/writing-cycle/paper-writing/SKILL.md", text)
+        self.assertIn("skills/writing-cycle/paper-writing/references/standards.md", text)
+        self.assertEqual(list(PLAYBOOKS.glob("paper-writing-*.md")), [])
 
-        expected = {
-            "paper-writing-ml.md": (
-                "ml-ai-standards.md",
-                "ml-experiment-reporting.md",
-                "ml-reviewer-expectations.md",
-                "ml-venue-checklists.md",
-                "ml-writing-report.md",
-            ),
-            "paper-writing-systems.md": (
-                "systems-standards.md",
-                "systems-checklist.md",
-                "systems-evaluation-methods.md",
-                "systems-writing-methods.md",
-                "systems-venue-and-reviewer.md",
-                "systems-paper-writing-report.md",
-            ),
-        }
-        for playbook, resources in expected.items():
-            text = (PLAYBOOKS / playbook).read_text(encoding="utf-8")
-            self.assertIn("skills/writing-cycle/paper-writing/SKILL.md", text)
-            for resource in resources:
-                self.assertIn(resource, text, f"{playbook}: {resource}")
+    def test_submission_candidate_keeps_domain_evidence_requirements(self):
+        skill = (PAPER_WRITING / "SKILL.md").read_text(encoding="utf-8")
+        candidate = next(line for line in skill.splitlines() if line.startswith("- `submission-candidate`"))
+        self.assertIn("专业标准", candidate)
+        ml = (PAPER_WRITING / "references/ml-ai-standards.md").read_text(encoding="utf-8")
+        self.assertIn("适用的实验事实缺口已关闭或被用户明确接受", ml)
+        systems = (PAPER_WRITING / "references/systems-standards.md").read_text(encoding="utf-8")
+        self.assertIn("systems-evaluation-methods.md", systems.partition("## 缺口边界")[2])
 
     def test_old_controllers_have_no_live_routes_or_skill_directories(self):
         old_names = ("ml-paper-writing", "systems-paper-writing")
@@ -71,7 +63,7 @@ class UnifiedWritingPackage(unittest.TestCase):
 
         active_routes = [
             ROUTER,
-            *PLAYBOOKS.glob("paper-writing-*.md"),
+            PLAYBOOKS / "paper-writing.md",
             ROOT / "skills/general/research-os/references/PRODUCT-MAP.md",
             ROOT / "skills/general/research-os/references/writing-cycle.md",
             ROOT / "skills/general/research-os/references/migration-boundary.md",

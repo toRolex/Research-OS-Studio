@@ -153,9 +153,8 @@ class ImprovementMigration(unittest.TestCase):
         self.assertIn("references/batch-authorization.md", text)
         self.assertNotIn("loop-authorization 门", text)
         self.assertNotIn("experiment-topup 门", text)
-        self.assertIn("wall-clock", text)
-        self.assertIn("已消耗", text)
-        self.assertIn("失败、超时、无效", text)
+        self.assertNotIn("concurrency_limit", text)
+        self.assertIn("wall-clock", IMPROVEMENT_SKILL.read_text(encoding="utf-8"))
 
     def test_direct_invocation_and_delegated_inheritance_are_distinct(self):
         text = IMPROVEMENT_SKILL.read_text(encoding="utf-8")

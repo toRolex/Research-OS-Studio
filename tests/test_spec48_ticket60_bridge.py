@@ -81,7 +81,8 @@ class BridgeRetirement(unittest.TestCase):
             self.assertIn(marker, report_text)
 
         self.assertIn("执行控制", run)
-        self.assertIn("run_count_basis=planned-run", run)
+        self.assertIn("使用本批 `run_count_basis`", run)
+        self.assertNotIn("run_count_basis=planned-run", run)
         self.assertIn("最坏预留", run)
         self.assertIn("断线先查原作业", run)
         self.assertIn("数学", run)

@@ -1,0 +1,4 @@
+interface:
+  display_name: "让结论匹配证据"
+policy:
+  allow_implicit_invocation: false

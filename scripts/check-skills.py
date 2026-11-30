@@ -72,8 +72,14 @@ LOG_EXTRAS = (
     "artifact_paths",
 )
 # setup、入口、叶基线分别登记；全部复用 gate_problems。
+PRINCIPLES = (
+    "principle-check-primary-evidence",
+    "principle-keep-review-independent",
+    "principle-match-claims-to-evidence",
+)
 GATE_BASELINE = {
     "setup-research-os": {"model-confirm", "write-confirm"},
+    **{name: set() for name in PRINCIPLES},
 }
 GATES_NONE_RE = re.compile(r"^Gates:\s*none\s*$")
 ROLE_LINE_RE = re.compile(r"^([a-z]+):\s*(\S+)\s*\|\s*([A-Za-z0-9]+)\s*$")
@@ -355,7 +361,6 @@ def route_table_problems(rows: list[dict[str, str]], skill_dir: Path) -> tuple[l
     return problems_out, hints
 
 
-PAPER_WRITING_VARIANTS = ("general", "ml", "systems")
 PAPER_WRITING_REQUIRED = (
     "skills/writing-cycle/paper-writing/SKILL.md",
     "skills/writing-cycle/paper-writing/references/composition-map.md",
@@ -422,52 +427,37 @@ def paper_writing_domain_standard_problems(variant: str, root: Path) -> list[str
     return found
 
 
-def paper_writing_variant_problems(variant: str, text: str, root: Path) -> list[str]:
-    """写作变体必须到达唯一总控；专业差异在总控的按需资源中表达。"""
-    if variant not in PAPER_WRITING_VARIANTS:
-        return [f"paper-writing 变体未知：{variant}"]
-    found: list[str] = []
-    for path in PAPER_WRITING_REQUIRED:
-        if f"`{path}`" not in text:
-            found.append(f"paper-writing/{variant} 缺统一入口 {path}")
-        elif not (root / path).is_file():
-            found.append(f"paper-writing/{variant} 统一入口目标不存在：{path}")
-    found.extend(paper_writing_domain_standard_problems(variant, root))
-    return found
-
-
 def paper_writing_route_problems(rows: list[dict[str, str]], root: Path) -> list[str]:
-    """仓库路由表里的 paper-writing 三变体必须成套，并指向真实 playbook。"""
-    found: list[str] = []
-    seen: dict[str, dict[str, str]] = {}
-    for row in rows:
-        if row["路线"] != "paper-writing":
-            continue
-        variant = row["变体"]
-        if variant in seen:
-            found.append(f"paper-writing 变体重复：{variant}")
-        seen[variant] = row
-    for variant in PAPER_WRITING_VARIANTS:
-        row = seen.get(variant)
-        if row is None:
-            found.append(f"缺 paper-writing/{variant} 路由行")
-            continue
-        if row["只读约束"] != "no":
-            found.append(f"paper-writing/{variant} 的只读约束必须是 no")
-        expected = f"playbooks/paper-writing-{variant}.md"
-        if expected not in row["playbook"]:
-            found.append(f"paper-writing/{variant} 的 playbook 必须是 {expected}")
-            continue
-        playbook = root / "skills/general/research-os" / expected
-        if not playbook.is_file():
-            found.append(f"paper-writing/{variant} 的 playbook 文件不存在")
-            continue
-        found.extend(
-            paper_writing_variant_problems(
-                variant, playbook.read_text(encoding="utf-8"), root
-            )
-        )
+    """A single writing playbook reaches the unified package and both domain branches."""
+    writing = [row for row in rows if row["路线"] == "paper-writing"]
+    if len(writing) != 1 or writing[0]["变体"] != "—" or writing[0]["只读约束"] != "no":
+        return ["paper-writing 必须只有一条非只读路由，无专业变体"]
+    expected = "playbooks/paper-writing.md"
+    if writing[0]["playbook"] != f"[paper-writing]({expected})":
+        return [f"paper-writing 的 playbook 必须是 {expected}"]
+    playbook = root / "skills/general/research-os" / expected
+    if not playbook.is_file():
+        return [f"paper-writing 的 playbook 文件不存在：{expected}"]
+    text = playbook.read_text(encoding="utf-8")
+    found = []
+    for path in PAPER_WRITING_REQUIRED:
+        if f"`{path}`" not in text or not (root / path).is_file():
+            found.append(f"paper-writing 缺可达的统一入口资源 {path}")
+    for variant in PAPER_WRITING_DOMAIN_RESOURCES:
+        found.extend(paper_writing_domain_standard_problems(variant, root))
     return found
+
+
+def principle_index_problems(entry: str, tracked_paths: set[str]) -> list[str]:
+    section = entry.partition("\n## Principles\n")[2].split("\n## ", 1)[0]
+    slugs = re.findall(r"`(principle-[a-z-]+)`", section)
+    if sorted(slugs) != sorted(PRINCIPLES):
+        return ["Principles 索引必须逐条引用已登记的原则 slug"]
+    return [
+        f"Principles 索引目标不存在或未追踪：{path}"
+        for slug in slugs
+        if (path := f"skills/principles/{slug}/SKILL.md") not in tracked_paths
+    ]
 
 
 def cascade_scope(rel: str) -> bool:
@@ -625,9 +615,7 @@ REQUIRED_RELEASE_ROUTES = (
     ("discovery", "—", "no"),
     ("experiment-plan", "—", "no"),
     ("experiment-bridge", "—", "no"),
-    ("paper-writing", "general", "no"),
-    ("paper-writing", "ml", "no"),
-    ("paper-writing", "systems", "no"),
+    ("paper-writing", "—", "no"),
     ("proof", "—", "no"),
     ("rebuttal", "—", "no"),
     ("resubmit", "—", "no"),
@@ -773,7 +761,7 @@ def interrogate_contract_problems(text: str) -> list[str]:
 
 
 def release_route_problems(rows: list[dict[str, str]]) -> list[str]:
-    """14 个已交付 playbook 必须成套，只读约束与合同一致。"""
+    """已交付 playbook 必须成套，只读约束与合同一致。"""
     found: list[str] = []
     actual = {(row["路线"], row["变体"], row["只读约束"]) for row in rows}
     for route, variant, readonly in REQUIRED_RELEASE_ROUTES:
@@ -1037,7 +1025,10 @@ for skill_name, rel, skill_dir, skill_text, user_invoked, yaml_text in skill_bod
 
 research_os = SKILLS / "general" / "research-os" / "SKILL.md"
 if research_os.exists():
-    route_rows, route_errors = parse_route_table(research_os.read_text(encoding="utf-8"))
+    entry_text = research_os.read_text(encoding="utf-8")
+    for problem in principle_index_problems(entry_text, tracked):
+        err(f"skills/general/research-os/SKILL.md: {problem}")
+    route_rows, route_errors = parse_route_table(entry_text)
     for problem in route_errors:
         err(f"skills/general/research-os/SKILL.md: {problem}")
     route_problems, route_hints = route_table_problems(route_rows, research_os.parent)
@@ -1970,7 +1961,8 @@ EXPERIMENT_FILE_MARKERS = {
     "run-experiment/references/remote-execution.md": EXPERIMENT_REMOTE,
     "run-experiment/references/batch-authorization.md": (
         "research-log.md", "valid_until", "scope", "cost_limit", "compute_limit", "run_limit",
-        "run_count_basis: planned-run", "concurrency_limit", "retry_limit", "worst_case_estimate",
+        "`planned-run` 按不同 `run_id`", "`attempt` 名额按全部 `attempt_id`",
+        "concurrency_limit", "retry_limit", "worst_case_estimate",
     ),
     "run-experiment/templates/run-report.md": (
         *EXPERIMENT_JOB_CONTRACT, "Artifact validity", "Scientific conclusion",
@@ -1982,9 +1974,8 @@ EXPERIMENT_FILE_MARKERS = {
 EXPERIMENT_HOST_BINDINGS = FORMAL_HOST_BINDINGS
 EXPERIMENT_MODEL_PIN = FORMAL_MODEL_PIN
 EXPERIMENT_AUTHORIZATION_MARKERS = (
-    "research-log.md", "valid_until", "scope", "累计额度", "run_count_basis=planned-run",
-    "concurrency_limit", "retry_limit", "worst_case_estimate", "不按 milestone 重复索取",
-    "batch-authorization.md",
+    "research-log.md", "run_count_basis", "不按 milestone 重复索取",
+    "references/batch-authorization.md",
 )
 EXPERIMENT_BRIDGE_PLAYBOOK = "skills/general/research-os/playbooks/experiment-bridge.md"
 
@@ -2138,6 +2129,12 @@ def experiment_execution_problems(root: Path, tracked_paths: set[str]) -> list[s
         for marker in EXPERIMENT_AUTHORIZATION_MARKERS:
             if marker not in run_body:
                 found.append(f"skills/validation-cycle/run-experiment/SKILL.md: 缺批次授权合同「{marker}」")
+    batch_policy = root / "skills/general/research-os/references/batch-authorization.md"
+    packaged_policy = root / "skills/validation-cycle/run-experiment/references/batch-authorization.md"
+    if not batch_policy.is_file():
+        found.append("Research OS 缺共享批次授权合同")
+    elif packaged_policy.is_file() and batch_policy.read_bytes() != packaged_policy.read_bytes():
+        found.append("run-experiment/references/batch-authorization.md: 随包批次授权副本必须与共享合同一致")
     bridge_playbook = root / EXPERIMENT_BRIDGE_PLAYBOOK
     if bridge_playbook.is_file():
         playbook = bridge_playbook.read_text(encoding="utf-8")
